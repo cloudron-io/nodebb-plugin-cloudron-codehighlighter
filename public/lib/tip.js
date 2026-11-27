@@ -61,28 +61,66 @@ function show(span, text, url) {
 	tip.style.top = `${(above >= 0 ? above : s.bottom + 4) + window.scrollY}px`;
 }
 
+function scopeOf(span) {
+	return [...span.classList].find(c => c.startsWith('hljs-cloudron-'))?.slice(5);
+}
+
+let options;
+const labels = new Map();
+
+async function open(span) {
+	const text = span.textContent.trim();
+	const rule = findRule(options.rules, scopeOf(span), text);
+	if (!rule) {
+		return;
+	}
+	const key = `[[${NS}:hint.${rule.id}, ${text}]]`;
+	if (!labels.has(key)) {
+		labels.set(key, await options.translate(key));
+	}
+	show(span, labels.get(key), options.docs + rule.path);
+}
+
+const hintOf = target => target instanceof Element && target.closest('.cr-doc-hint');
+
+// Delegated, because highlightjs-line-numbers rebuilds the block HTML after highlighting and drops per-span listeners.
+function listen() {
+	document.addEventListener('mouseover', (e) => {
+		const span = hintOf(e.target);
+		if (span && span !== hintOf(e.relatedTarget)) {
+			open(span);
+		}
+	});
+	document.addEventListener('mouseout', (e) => {
+		const span = hintOf(e.target);
+		if (span && span !== hintOf(e.relatedTarget)) {
+			scheduleHide();
+		}
+	});
+	document.addEventListener('click', (e) => {
+		const span = hintOf(e.target);
+		if (span) {
+			open(span);
+		}
+	});
+	document.addEventListener('scroll', (e) => {
+		if (e.target instanceof Element && e.target.closest('pre')) {
+			hideTip();
+		}
+	}, true);
+}
+
 // translate(key) resolves a "[[ns:key, arg]]" string, NodeBB's translator in the forum.
-export function attach(code, { docs, rules, translate }) {
+export function attach(code, opts) {
 	if (!tip) {
+		options = opts;
 		createTip('');
-		translate(`[[${NS}:docs-link]]`).then((t) => { link.textContent = t; });
+		opts.translate(`[[${NS}:docs-link]]`).then((t) => { link.textContent = t; });
+		listen();
 	}
 	code.querySelectorAll('[class*="hljs-cloudron-"]').forEach((span) => {
-		const scope = [...span.classList].find(c => c.startsWith('hljs-cloudron-'))?.slice(5);
-		const text = span.textContent.trim();
-		const rule = findRule(rules, scope, text);
-		if (!rule) {
-			return;
+		if (findRule(options.rules, scopeOf(span), span.textContent.trim())) {
+			span.classList.add('cr-doc-hint');
 		}
-		let label;
-		const open = async () => {
-			label = label || await translate(`[[${NS}:hint.${rule.id}, ${text}]]`);
-			show(span, label, docs + rule.path);
-		};
-		span.classList.add('cr-doc-hint');
-		span.addEventListener('mouseenter', open);
-		span.addEventListener('mouseleave', scheduleHide);
-		span.addEventListener('click', open);
 	});
-	code.addEventListener('scroll', hideTip);
 }

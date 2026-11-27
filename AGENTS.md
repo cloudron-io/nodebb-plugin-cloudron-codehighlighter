@@ -84,6 +84,17 @@ docker exec cch-nodebb sh -c 'cd /usr/src/app && npm install --save /plugin && .
 docker restart cch-nodebb
 ```
 
+Copy the live forum's markdown settings (line numbers for all languages, `all` hljs languages, external link icons), the defaults hide bugs:
+
+```sh
+docker exec cch-redis redis-cli HSET settings:markdown \
+  highlightLinesLanguageList "$(curl -s https://forum.cloudron.io/api/config | yq -p json '.markdown.highlightLinesLanguageList')" \
+  hljsLanguages '["all"]' externalMark on defaultHighlightLanguage plaintext highlight on
+docker restart cch-nodebb
+```
+
+highlightjs-line-numbers rebuilds the block HTML after highlighting, so per-span event listeners are lost. `tip.js` listens on `document` for that reason.
+
 `--save` is needed, the container's entrypoint runs `npm install` on start and drops unsaved packages. After a change in `public/` or `scss/`, run the build again and restart. Clean up with `docker rm -f cch-nodebb cch-redis && docker volume rm cch-config && docker network rm cch-test`.
 
 Check: topic view, composer preview, dark mode, hint hover and tap, drag selection and copy, no external-link icon on `Docs ↗`, `dockerfile`/`env`/`conf` blocks.
