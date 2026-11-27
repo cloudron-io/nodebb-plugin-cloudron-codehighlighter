@@ -8,7 +8,9 @@ const pair = pre => `<div class="pair"><div class="surf light"><span class="mode
 
 const [bash, ...rest] = d.blocks;
 const withLinks = (pre, mode) => pre.replace('<pre class="markdown-highlight"', `<pre class="markdown-highlight" data-links="${mode}"`);
-const linksJs = fs.readFileSync('src/cloudron-links.js', 'utf8');
+const tipJs = fs.readFileSync('public/lib/tip.js', 'utf8');
+const hints = fs.readFileSync('data/hints.json', 'utf8');
+const strings = fs.readFileSync('languages/en-GB/cloudron-codehighlighter.json', 'utf8');
 const langNames = { bash: 'Bash', dockerfile: 'Dockerfile', javascript: 'JavaScript', python: 'Python', sql: 'SQL', json: 'JSON', yaml: 'YAML', env: '.env', conf: '.conf', plaintext: 'No language (plaintext default)' };
 const fence = b => b.label === 'none' ? 'no language after the fence' : '```' + b.label;
 
@@ -107,23 +109,25 @@ ${rest.map(b => `<div class="lang"><h3>${langNames[b.lang] || b.lang}</h3><p>${e
 </div></section>
 
 <section class="band notes"><div class="wrap">
-<h2>What it takes to ship</h2>
+<h2>How the plugin ships it</h2>
 <ol>
-<li><strong>Colors only:</strong> paste the CSS into ACP, Appearance, Custom Content, Custom CSS. It overrides whichever theme the dropdown has selected, and switches with Harmony's dark mode.</li>
-<li><strong>Cloudron tokens:</strong> the extension has to run in the browser before highlighting, so it belongs in this plugin's <code>public/js/client.js</code>. Custom CSS alone cannot create tokens.</li>
-<li><strong><code>env</code> and <code>conf</code> fences:</strong> highlight.js has no such languages. One <code>hljs.registerAliases(['env', 'conf'], { languageName: 'ini' })</code> line in the same client.js change fixes that (used for this preview).</li>
-<li><strong>Dockerfile:</strong> not part of the <code>common</code> bundle. Add <code>dockerfile</code> to the loaded languages, otherwise those blocks stay plain.</li>
+<li><strong>Theme:</strong> plugin SCSS, overrides whichever theme the ACP dropdown has selected, and switches with Harmony's dark mode.</li>
+<li><strong>Cloudron tokens:</strong> the plugin hooks into the <code>window.hljs</code> assignment of nodebb-plugin-markdown, extends <code>bash</code> and <code>dockerfile</code>, and registers <code>dockerfile</code>, <code>nginx</code> and the <code>env</code>/<code>conf</code> aliases before the first block is highlighted.</li>
+<li><strong>Hints:</strong> URLs come from <code>data/hints.json</code>, texts from the NodeBB language file. A weekly CI job checks every docs anchor.</li>
 </ol>
-<details><summary>Theme CSS (cloudron-hljs.css)</summary><pre><code>${esc(d.themeCss)}</code></pre></details>
-<details><summary>Grammar extension (cloudron-bash.js)</summary><pre><code>${esc(d.extJs)}</code></pre></details>
-<details><summary>Docs links (cloudron-links.js)</summary><pre><code>${esc(linksJs)}</code></pre></details>
+<details><summary>Theme (cloudron-codehighlighter.scss)</summary><pre><code>${esc(d.themeCss)}</code></pre></details>
+<details><summary>Grammar extension (public/lib/grammar.js)</summary><pre><code>${esc(d.extJs)}</code></pre></details>
+<details><summary>Docs hints (data/hints.json)</summary><pre><code>${esc(hints)}</code></pre></details>
 </div></section>
-<script>
-${linksJs}
-{
+<script type="module">
+${tipJs}
+const strings = ${strings};
+const translate = async (key) => {
+	const [name, arg] = key.slice(key.indexOf(':') + 1, -2).split(', ');
+	return (strings[name] || name).replace('%1', arg);
+};
 for (const code of document.querySelectorAll('pre.markdown-highlight > code')) {
-	cloudronDocLinks.attach(code);
-}
+	attach(code, { ...${hints}, translate });
 }
 </script>
 `;

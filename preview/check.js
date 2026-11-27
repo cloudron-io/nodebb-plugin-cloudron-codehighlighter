@@ -9,12 +9,15 @@ const { chromium } = require('playwright-core');
   for (const [pre, sel, name] of shots) {
     await (await pre.$(sel)).hover();
     await p.waitForTimeout(80);
-    const tip = await pre.$eval('.cr-doc-tip', t => [t.hidden, t.textContent, t.querySelector('a').href].join(' | '));
+    await p.waitForSelector('.cr-doc-tip:not([hidden])');
+    const tip = await p.$eval('.cr-doc-tip', t => [t.hidden, t.textContent, t.querySelector('a').href, t.dataset.bsTheme || 'light'].join(' | '));
     console.log(name, tip);
-    await pre.screenshot({ path: `preview/${name}.png` });
+    const box = await pre.boundingBox();
+    await p.screenshot({ path: `preview/${name}.png`, clip: { x: box.x, y: Math.max(0, box.y - 48), width: box.width, height: box.height + 48 } });
     await p.mouse.move(0, 0); await p.waitForTimeout(400);
   }
-  console.log('blocks with hints:', await p.$$eval('pre.markdown-highlight .cr-doc-tip', t => t.length));
+  console.log('tokens with hints:', await p.$$eval('pre.markdown-highlight .cr-doc-hint', t => t.length));
+  console.log('tips in post content:', await p.$$eval('pre .cr-doc-tip', t => t.length));
   console.log('errors:', errs);
   await b.close();
 })();

@@ -1,6 +1,4 @@
-'use strict';
-
-const TOOLS = [
+export const TOOLS = [
 	'gosu', 'docker', 'systemctl', 'journalctl', 'mysql', 'mysqldump', 'psql', 'pg_dump', 'pg_restore',
 	'redis-cli', 'mongosh', 'mongodump', 'git', 'curl', 'wget', 'apt', 'apt-get', 'dpkg', 'npm', 'npx',
 	'node', 'php', 'python3', 'pip', 'composer', 'tar', 'openssl', 'ssh', 'scp', 'rsync', 'rclone',
@@ -10,7 +8,7 @@ const TOOLS = [
 
 const CMD_START = /(?<=^[ \t]*|[|;&(][ \t]*|\bsudo(?:[ \t]+-[ug][ \t]+[\w.-]+|[ \t]+-(?![ug]\b)[a-zA-Z]+)*[ \t]+|\bgosu[ \t]+[\w.-]+:[\w.-]+[ \t]+)/.source;
 
-module.exports = function extendBash(lang) {
+export function extendBash(lang) {
 	const env = { scope: 'cloudron-env', match: /\$\{?CLOUDRON_[A-Z0-9_]+\}?/ };
 	const path = { scope: 'cloudron-path', match: /(?<![\w.$-])\/(?:app\/(?:data|code)|home\/yellowtent|run\/cloudron)(?:\/[\w.@-]*)*/ };
 
@@ -37,11 +35,10 @@ module.exports = function extendBash(lang) {
 		}
 	}
 	return lang;
-};
+}
 
-module.exports.extendDockerfile = function extendDockerfile(lang) {
+export function extendDockerfile(lang) {
 	lang.contains.unshift({ scope: 'cloudron-image', match: /\bcloudron\/[\w.-]+(?::[\w.-]+)?(?:@sha256:[a-f0-9]+)?/ });
 	return lang;
-};
+}
 
-module.exports.TOOLS = TOOLS;

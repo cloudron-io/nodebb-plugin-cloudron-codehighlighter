@@ -2,9 +2,9 @@
 
 const fs = require('fs');
 const hljs = require('highlight.js');
-const ext = require('../src/cloudron-bash');
+const ext = require('../public/lib/grammar.js');
 
-hljs.registerLanguage('bash', h => ext(require('highlight.js/lib/languages/bash')(h)));
+hljs.registerLanguage('bash', h => ext.extendBash(require('highlight.js/lib/languages/bash')(h)));
 hljs.registerLanguage('dockerfile', h => ext.extendDockerfile(require('highlight.js/lib/languages/dockerfile')(h)));
 hljs.registerAliases(['env', 'dotenv', 'conf'], { languageName: 'ini' });
 
@@ -129,10 +129,10 @@ const data = {
 	before: `<pre class="cmp"><code class="hljs language-bash">${before}</code></pre>`,
 	proseAuto: `<pre class="cmp"><code class="hljs">${proseAuto.value}</code></pre>`,
 	proseAutoLang: proseAuto.language,
-	themeCss: fs.readFileSync('src/cloudron-hljs.css', 'utf8'),
+	themeCss: fs.readFileSync('scss/cloudron-codehighlighter.scss', 'utf8'),
 	a11y: fs.readFileSync('node_modules/highlight.js/styles/a11y-light.css', 'utf8')
 		.replace(/\.hljs/g, '.cmp .hljs').replace(/\/\*[\s\S]*?\*\//g, ''),
-	extJs: fs.readFileSync('src/cloudron-bash.js', 'utf8'),
+	extJs: fs.readFileSync('public/lib/grammar.js', 'utf8'),
 	tools: ext.TOOLS,
 };
 fs.writeFileSync('preview/render.json', JSON.stringify(data));

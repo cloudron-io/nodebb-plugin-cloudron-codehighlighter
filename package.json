@@ -1,13 +1,30 @@
 {
-  "name": "markdown-codeblock-highlither",
-  "private": true,
-  "description": "Cloudron highlight.js theme, bash grammar extension and docs hints for forum.cloudron.io code blocks",
+  "name": "nodebb-plugin-cloudron-codehighlighter",
+  "version": "0.1.0",
+  "description": "Cloudron highlight.js theme, Cloudron tokens in bash and Dockerfile, and docs.cloudron.io hints for NodeBB code blocks",
+  "main": "library.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudron-io/nodebb-plugin-cloudron-codehighlighter.git"
+  },
+  "keywords": [
+    "nodebb",
+    "nodebb-plugin"
+  ],
   "scripts": {
+    "dev": "node preview/serve.js",
     "preview": "node preview/render.js && node preview/build.js",
-    "check": "node preview/check.js"
+    "check": "node preview/check.js",
+    "test": "node --test",
+    "check-links": "node scripts/check-links.js"
+  },
+  "dependencies": {
+    "highlight.js": "11.4.0"
   },
   "devDependencies": {
-    "highlight.js": "11.4.0",
     "playwright-core": "1.59.1"
+  },
+  "nbbpm": {
+    "compatibility": "^4.12.0"
   }
 }

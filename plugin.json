@@ -1,0 +1,20 @@
+{
+    "id": "nodebb-plugin-cloudron-codehighlighter",
+    "name": "Cloudron code highlighter",
+    "description": "Cloudron highlight.js theme, Cloudron tokens in bash and Dockerfile, hover hints linking to docs.cloudron.io",
+    "url": "https://github.com/cloudron-io/nodebb-plugin-cloudron-codehighlighter",
+    "library": "./library.js",
+    "hooks": [
+        { "hook": "filter:config.get", "method": "getConfig" }
+    ],
+    "scss": [
+        "scss/cloudron-codehighlighter.scss"
+    ],
+    "scripts": [
+        "public/client.js"
+    ],
+    "modules": {
+        "cloudron-codehighlighter.js": "./public/lib/main.js"
+    },
+    "languages": "languages"
+}
