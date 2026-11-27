@@ -1,0 +1,13 @@
+{
+  "name": "markdown-codeblock-highlither",
+  "private": true,
+  "description": "Cloudron highlight.js theme, bash grammar extension and docs hints for forum.cloudron.io code blocks",
+  "scripts": {
+    "preview": "node preview/render.js && node preview/build.js",
+    "check": "node preview/check.js"
+  },
+  "devDependencies": {
+    "highlight.js": "11.4.0",
+    "playwright-core": "1.59.1"
+  }
+}

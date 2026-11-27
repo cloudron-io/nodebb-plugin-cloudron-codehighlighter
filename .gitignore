@@ -1,0 +1,4 @@
+node_modules/
+preview/render.json
+preview/preview.html
+preview/*.png

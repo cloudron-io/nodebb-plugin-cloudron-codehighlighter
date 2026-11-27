@@ -1,0 +1,218 @@
+.markdown-highlight {
+	--cr-bg: #f5f9fc;
+	--cr-fg: #24292f;
+	--cr-muted: #657282;
+	--cr-gutter: #c3d0dc;
+	--cr-brand: #03a9f4;
+	--cr-brand-ink: #06121c;
+	--cr-blue: #0271b0;
+	--cr-blue-tint: rgba(3, 169, 244, 0.12);
+	--cr-keyword: #7b1fa2;
+	--cr-builtin: #00796b;
+	--cr-string: #2e7d32;
+	--cr-number: #b45309;
+	--cr-variable: #ad1457;
+	--cr-title: #1a4f9c;
+	--cr-type: #8a6100;
+	--cr-add-bg: #e6f4ea;
+	--cr-del-bg: #fdecea;
+	--cr-del: #b3261e;
+	--cr-tip-link: #5cc4f7;
+}
+
+[data-bs-theme="dark"] .markdown-highlight {
+	--cr-bg: #1a1e23;
+	--cr-fg: #e3e8ee;
+	--cr-muted: #8b96a3;
+	--cr-gutter: #47505b;
+	--cr-blue: #5cc4f7;
+	--cr-blue-tint: rgba(3, 169, 244, 0.18);
+	--cr-keyword: #d6a8ff;
+	--cr-builtin: #4fd1c5;
+	--cr-string: #9fd89f;
+	--cr-number: #ffb870;
+	--cr-variable: #f48fb1;
+	--cr-title: #9ccaf8;
+	--cr-type: #e8c15a;
+	--cr-add-bg: rgba(46, 160, 67, 0.18);
+	--cr-del-bg: rgba(248, 81, 73, 0.18);
+	--cr-del: #ff8f87;
+	--cr-tip-link: #0271b0;
+}
+
+.markdown-highlight code.hljs {
+	background: var(--cr-bg);
+	color: var(--cr-fg);
+}
+
+.markdown-highlight .hljs-comment,
+.markdown-highlight .hljs-quote {
+	color: var(--cr-muted);
+	font-style: italic;
+}
+
+.markdown-highlight .hljs-keyword,
+.markdown-highlight .hljs-selector-tag,
+.markdown-highlight .hljs-doctag {
+	color: var(--cr-keyword);
+}
+
+.markdown-highlight .hljs-built_in,
+.markdown-highlight .hljs-cloudron-tool {
+	color: var(--cr-builtin);
+}
+
+.markdown-highlight .hljs-cloudron-tool {
+	font-weight: 600;
+}
+
+.markdown-highlight .hljs-string,
+.markdown-highlight .hljs-regexp,
+.markdown-highlight .hljs-char.escape_ {
+	color: var(--cr-string);
+}
+
+.markdown-highlight .hljs-number,
+.markdown-highlight .hljs-literal,
+.markdown-highlight .hljs-symbol,
+.markdown-highlight .hljs-bullet {
+	color: var(--cr-number);
+}
+
+.markdown-highlight .hljs-variable,
+.markdown-highlight .hljs-template-variable,
+.markdown-highlight .hljs-subst,
+.markdown-highlight .hljs-cloudron-user {
+	color: var(--cr-variable);
+}
+
+.markdown-highlight .hljs-attr,
+.markdown-highlight .hljs-attribute,
+.markdown-highlight .hljs-property,
+.markdown-highlight .hljs-name,
+.markdown-highlight .hljs-tag,
+.markdown-highlight .hljs-selector-attr,
+.markdown-highlight .hljs-selector-pseudo {
+	color: var(--cr-blue);
+}
+
+.markdown-highlight .hljs-title,
+.markdown-highlight .hljs-title.function_,
+.markdown-highlight .hljs-title.class_,
+.markdown-highlight .hljs-selector-id,
+.markdown-highlight .hljs-selector-class {
+	color: var(--cr-title);
+}
+
+.markdown-highlight .hljs-type,
+.markdown-highlight .hljs-params {
+	color: var(--cr-type);
+}
+
+.markdown-highlight .hljs-meta,
+.markdown-highlight .hljs-meta .hljs-keyword,
+.markdown-highlight .hljs-cloudron-flag,
+.markdown-highlight .hljs-operator,
+.markdown-highlight .hljs-punctuation {
+	color: var(--cr-muted);
+}
+
+.markdown-highlight .hljs-meta .hljs-string {
+	color: var(--cr-string);
+}
+
+.markdown-highlight .hljs-section {
+	color: var(--cr-blue);
+	font-weight: 700;
+}
+
+.markdown-highlight .hljs-link {
+	color: var(--cr-blue);
+	text-decoration: underline;
+}
+
+.markdown-highlight .hljs-addition {
+	color: var(--cr-string);
+	background: var(--cr-add-bg);
+}
+
+.markdown-highlight .hljs-deletion {
+	color: var(--cr-del);
+	background: var(--cr-del-bg);
+}
+
+.markdown-highlight .hljs-emphasis {
+	font-style: italic;
+}
+
+.markdown-highlight .hljs-strong {
+	font-weight: 700;
+}
+
+.markdown-highlight .hljs-cloudron-cli {
+	color: var(--cr-brand-ink);
+	background: var(--cr-brand);
+	border-radius: 0.25em;
+	padding: 0 0.3em;
+	font-weight: 700;
+}
+
+.markdown-highlight .hljs-cloudron-sub,
+.markdown-highlight .hljs-cloudron-image {
+	color: var(--cr-blue);
+	font-weight: 700;
+}
+
+.markdown-highlight .hljs-cloudron-env {
+	color: var(--cr-blue);
+	background: var(--cr-blue-tint);
+	border-radius: 0.2em;
+}
+
+.markdown-highlight .hljs-cloudron-path {
+	color: var(--cr-blue);
+	text-decoration: underline dotted;
+	text-underline-offset: 0.2em;
+}
+
+.markdown-highlight .hljs-ln-numbers {
+	color: var(--cr-gutter);
+	border-right-color: var(--cr-gutter);
+}
+
+.markdown-highlight .cr-doc-hint {
+	cursor: help;
+}
+
+.markdown-highlight .cr-doc-hint:hover {
+	box-shadow: inset 0 -2px 0 var(--cr-brand);
+}
+
+.markdown-highlight .cr-doc-tip {
+	position: absolute;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25em 0.75em;
+	max-width: min(26rem, calc(100% - 8px));
+	padding: 0.35em 0.7em;
+	border-radius: 0.375em;
+	background: var(--cr-fg);
+	color: var(--cr-bg);
+	box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.18);
+	font: 13px/1.45 var(--bs-font-sans-serif, system-ui, sans-serif);
+	white-space: normal;
+}
+
+.markdown-highlight .cr-doc-tip a {
+	color: var(--cr-tip-link);
+	font-weight: 600;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.markdown-highlight .cr-doc-tip a:hover,
+.markdown-highlight .cr-doc-tip a:focus-visible {
+	text-decoration: underline;
+}
