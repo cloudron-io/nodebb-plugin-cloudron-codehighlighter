@@ -103,6 +103,11 @@ function listen() {
 			open(span);
 		}
 	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			hideTip();
+		}
+	});
 	document.addEventListener('scroll', (e) => {
 		if (e.target instanceof Element && e.target.closest('pre')) {
 			hideTip();

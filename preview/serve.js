@@ -36,9 +36,9 @@ const rebuild = (file) => {
 
 build();
 for (const dir of ['public', 'scss', 'data', 'languages']) {
-	fs.watch(path.join(root, dir), { recursive: true }, (e, file) => rebuild(file));
+	fs.watch(path.join(root, dir), { recursive: true }, (event, file) => rebuild(file));
 }
-fs.watch(path.join(root, 'preview'), (e, file) => rebuild(file));
+fs.watch(path.join(root, 'preview'), (event, file) => rebuild(file));
 
 http.createServer((req, res) => {
 	if (req.url === '/events') {
@@ -54,5 +54,5 @@ http.createServer((req, res) => {
 	}
 	const html = fs.readFileSync(page, 'utf8');
 	res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-	res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${html}${reloadScript}</body></html>`);
+	res.end(html.replace('</body>', `${reloadScript}</body>`));
 }).listen(port, '127.0.0.1', () => console.log(`preview: http://localhost:${port}`));

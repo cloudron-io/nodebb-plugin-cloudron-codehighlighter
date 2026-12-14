@@ -39,7 +39,8 @@ test('rules use grammar scopes, valid patterns and paths', () => {
 
 test('no rule is shadowed by an earlier catch-all', () => {
 	rules.forEach((rule, i) => {
-		const earlier = rules.slice(0, i).find(r => r.scope === rule.scope && r.text === undefined && r.pattern === undefined);
+		const earlier = rules.slice(0, i)
+			.find(r => r.scope === rule.scope && r.text === undefined && r.pattern === undefined);
 		assert.ok(!earlier, `${rule.id} comes after catch-all ${earlier && earlier.id}`);
 	});
 });

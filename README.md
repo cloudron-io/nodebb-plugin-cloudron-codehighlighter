@@ -21,11 +21,11 @@ Then restart NodeBB. To pin a release, append a tag: `cloudron-io/nodebb-plugin-
 In ACP > Plugins > Markdown:
 
 * Default highlight language: `plaintext`. Without it, highlight.js guesses a language, and plain English quotes come out as `armasm` or `smali`.
-* Keep a light highlight theme selected. The few token types this theme does not style (`hljs-code`, `hljs-formula`) fall back to it.
+* Highlight theme: keep `a11y-light`. This plugin sets every token color, but some themes (for example `github`, `nord`) style a few nested tokens with selectors of the same weight, and those can win.
 
 ## What it does
 
-* A highlight.js theme in Cloudron colors for every language, light and dark mode. Cloudron blue only marks Cloudron things. Every token color meets WCAG AA (4.5:1) in both modes.
+* A highlight.js theme in Cloudron colors for every language. Light skins get the light palette; the dark skins (Cyborg, Darkly, Quartz, Slate, Solar, Superhero, Vapor) and `data-bs-theme="dark"` get the dark one. Cloudron blue only marks Cloudron things. Every token color and the line numbers meet WCAG AA (4.5:1) in both palettes.
 * In bash and Dockerfile blocks, marks the `cloudron` CLI and its subcommands, `cloudron-support`, `$CLOUDRON_*` variables, `/app/data` and `/app/code` paths, `gosu cloudron:cloudron`, common server tools and `cloudron/base` images.
 * Hovering or tapping a marked token shows a short explanation and a `Docs ↗` link to the matching docs.cloudron.io section. The code itself has no links, so selecting and copying code works as before.
 * Adds `dockerfile` and `nginx` highlighting, and `env`, `dotenv` and `conf` code fences (highlighted as ini).

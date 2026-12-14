@@ -1,5 +1,7 @@
 'use strict';
 
+/* eslint-disable no-await-in-loop -- awaits page fetches that already run in parallel */
+
 const { docs, rules } = require('../data/hints.json');
 
 async function main() {

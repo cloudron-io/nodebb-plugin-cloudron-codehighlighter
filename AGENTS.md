@@ -11,16 +11,20 @@ User-facing docs are in `README.md`. This file covers how the plugin works and h
 | `public/lib/main.js` | registers the grammars on the markdown plugin's hljs instance, wraps `highlightElement` to attach hints |
 | `public/lib/grammar.js` | bash grammar extension with the `cloudron-*` scopes, plus `extendDockerfile` |
 | `public/lib/tip.js` | rule matching and the hover hint |
-| `scss/cloudron-codehighlighter.scss` | theme, light and Harmony dark mode (`[data-bs-theme="dark"]`), plus the hint bubble |
+| `scss/cloudron-codehighlighter.scss` | theme: light palette, dark palette for the dark Bootswatch skins and `[data-bs-theme="dark"]`, plus the hint bubble. Plain CSS, the preview inlines it unchanged |
 | `data/hints.json` | doc URL per token |
 | `languages/en-GB/cloudron-codehighlighter.json` | hint texts |
 | `test/hints.test.js` | data checks, `npm test` |
+| `eslint.config.mjs` | `eslint-config-nodebb`, as in nodebb-plugin-quickstart, `npm run lint` |
+| `NODEBB_STANDARDS_AUDIT.md` | review against NodeBB docs, Harmony and nodebb-plugin-markdown |
 | `scripts/check-links.js` | live docs anchor check, `npm run check-links` |
 | `preview/` | standalone preview and headless smoke test, no NodeBB needed |
 
 ## How it hooks into nodebb-plugin-markdown
 
-`nodebb-plugin-markdown` assigns `window.hljs` in `initHljs()` (`public/js/client.js`) and highlights every block with `window.hljs.highlightElement()` (`public/js/markdown.js`). `main.js` puts a setter on `window.hljs`, so it extends the grammars before the first block is highlighted, also in the composer preview, without a change to the markdown plugin. If hljs is already set when the module loads, it extends it and re-highlights the existing blocks.
+`nodebb-plugin-markdown` assigns `window.hljs` in `initHljs()` (`public/js/client.js`) and highlights every block with `window.hljs.highlightElement()` (`public/js/markdown.js`). `main.js` puts a setter on `window.hljs`, so it extends the grammars before the first block is highlighted, also in the composer preview, without a change to the markdown plugin. If hljs is already set when the module loads, it extends it, rebuilds the markdown plugin's alias map and re-highlights the existing blocks, including their line numbers.
+
+The markdown plugin decides on line numbers from `getLanguage(name).aliases`, so `env`, `dotenv` and `conf` are added to the `ini` definition instead of `registerAliases()`, which does not update that array.
 
 The hint bubble is a single element on `<body>`, outside `[component="post/content"]`, so `markExternalLinks()` does not add its external-link icon to the `Docs ↗` link. It copies `data-bs-theme` from the nearest ancestor so the preview's per-surface dark mode works too.
 
@@ -66,7 +70,7 @@ npm install
 npm run dev
 ```
 
-Live preview on <http://localhost:8086> (`PORT` changes it), rebuilds and reloads on save. `npm run preview` only writes `preview/preview.html`. `npm run check` runs a headless Chromium smoke test of the hints and writes screenshots to `preview/` (needs `npx playwright-core install chromium`).
+Live preview on <http://localhost:8086> (`PORT` changes it), rebuilds and reloads on save. `npm run preview` only writes `preview/preview.html`. `.github/workflows/pages.yml` publishes that file to <https://cloudron-io.github.io/nodebb-plugin-cloudron-codehighlighter/> on every push to `main` that changes it or its inputs (repo Settings > Pages > Source: GitHub Actions). `npm run check` runs a headless Chromium smoke test of the hints and writes screenshots to `preview/` (needs `npx playwright-core install chromium`).
 
 ## Testing on NodeBB
 
@@ -89,7 +93,7 @@ Copy the live forum's markdown settings (line numbers for all languages, `all` h
 ```sh
 docker exec cch-redis redis-cli HSET settings:markdown \
   highlightLinesLanguageList "$(curl -s https://forum.cloudron.io/api/config | yq -p json '.markdown.highlightLinesLanguageList')" \
-  hljsLanguages '["all"]' externalMark on defaultHighlightLanguage plaintext highlight on
+  hljsLanguages '["all"]' externalMark on defaultHighlightLanguage plaintext highlight on highlightTheme a11y-light.css
 docker restart cch-nodebb
 ```
 
@@ -97,14 +101,15 @@ highlightjs-line-numbers rebuilds the block HTML after highlighting, so per-span
 
 `--save` is needed, the container's entrypoint runs `npm install` on start and drops unsaved packages. After a change in `public/` or `scss/`, run the build again and restart. Clean up with `docker rm -f cch-nodebb cch-redis && docker volume rm cch-config && docker network rm cch-test`.
 
-Check: topic view, composer preview, dark mode, hint hover and tap, drag selection and copy, no external-link icon on `Docs ↗`, `dockerfile`/`env`/`conf` blocks.
+Check: topic view, composer preview, a dark skin (Darkly) and a light one, hint hover, tap and Escape, drag selection and copy, no external-link icon on `Docs ↗`, `dockerfile`/`env`/`conf` blocks.
 
 ## Forum facts
 
-Read from the live forum and the plugin source on 2026-11-27:
+Read from the live forum and the plugin source on 2026-11-27, skins and versions again on 2026-12-14:
 
-* Theme `nodebb-theme-harmony`, no skin, dark mode via `data-bs-theme="dark"` on `<html>`.
+* Theme `nodebb-theme-harmony`, default skin none (`skin-noskin` on `<body>`), users can pick any Bootswatch skin. The forum never sets `data-bs-theme`: dark mode means a dark skin, `skin-<name>` on `<body>`. The dark skins are the `darkSkins` list in `getSkinSwitcherOptions()` (NodeBB `src/meta/css.js`).
+* Harmony `scss/skins.scss` sets `table > :not(caption) > * > * { color: white }` for darkly, superhero, solar and quartz (workaround for thomaspark/bootswatch#1276). Line-numbered blocks are tables, so `.hljs-ln-code` resets the color.
 * Current highlight theme in the ACP: `a11y-light`.
-* `nodebb-plugin-markdown` 13.3.1 (13.2.13 in the `ghcr.io/nodebb/nodebb` 4.16.9 image) pins `highlight.js` 11.4.0.
+* `nodebb-plugin-markdown` 13.3.1 (also in the `ghcr.io/nodebb/nodebb` 4.17.0 image, with Harmony 3.3.17) pins `highlight.js` 11.4.0.
 * The ACP theme dropdown lists every top-level `.css` in `highlight.js/styles/`, so `styles/base16/*` is never offered.
 * `processHighlight()` adds `.markdown-highlight` to the `<pre>`, then calls `hljs.highlightElement()`. All theme selectors start with `.markdown-highlight`.

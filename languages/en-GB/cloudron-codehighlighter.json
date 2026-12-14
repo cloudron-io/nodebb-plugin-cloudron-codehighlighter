@@ -1,5 +1,5 @@
 {
-	"docs-link": "Docs ↗",
+	"docs-link": "Docs ↗\ufe0e",
 	"hint.cli.support": "Cloudron server troubleshooting tool, run as root on the server",
 	"hint.cli": "The Cloudron CLI, builds and manages apps from your computer",
 	"hint.sub.exec": "Run a command or open a shell inside an app",

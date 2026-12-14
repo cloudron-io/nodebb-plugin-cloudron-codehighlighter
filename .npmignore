@@ -4,3 +4,6 @@ node_modules/
 preview/
 scripts/
 test/
+AGENTS.md
+NODEBB_STANDARDS_AUDIT.md
+eslint.config.mjs

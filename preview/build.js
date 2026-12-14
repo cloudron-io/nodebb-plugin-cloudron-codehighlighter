@@ -14,7 +14,12 @@ const strings = fs.readFileSync('languages/en-GB/cloudron-codehighlighter.json',
 const langNames = { bash: 'Bash', dockerfile: 'Dockerfile', javascript: 'JavaScript', python: 'Python', sql: 'SQL', json: 'JSON', yaml: 'YAML', env: '.env', conf: '.conf', plaintext: 'No language (plaintext default)' };
 const fence = b => b.label === 'none' ? 'no language after the fence' : '```' + b.label;
 
-const html = `<title>Cloudron code theme</title>
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloudron code theme</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -64,7 +69,8 @@ details pre{overflow-x:auto;font-size:13px;line-height:1.45;margin:10px 0 0;max-
 ${d.a11y}
 ${d.themeCss}
 </style>
-
+</head>
+<body>
 <header class="band head"><div class="wrap">
 <div>
 <h1>Cloudron code theme</h1>
@@ -130,6 +136,8 @@ for (const code of document.querySelectorAll('pre.markdown-highlight > code')) {
 	attach(code, { ...${hints}, translate });
 }
 </script>
+</body>
+</html>
 `;
 fs.writeFileSync('preview/preview.html', html);
 console.log('ok', html.length);

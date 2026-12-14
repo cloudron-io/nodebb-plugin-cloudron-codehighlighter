@@ -7,7 +7,7 @@
 	--cr-brand: #03a9f4;
 	--cr-brand-ink: #06121c;
 	--cr-blue: #0271b0;
-	--cr-blue-tint: rgba(3, 169, 244, 0.12);
+	--cr-blue-tint: rgba(3, 169, 244, 0.08);
 	--cr-keyword: #7b1fa2;
 	--cr-builtin: #00796b;
 	--cr-string: #2e7d32;
@@ -21,9 +21,11 @@
 	--cr-tip-link: #5cc4f7;
 }
 
+/* dark skins from getSkinSwitcherOptions() in NodeBB src/meta/css.js, they do not set data-bs-theme */
 [data-bs-theme="dark"] .markdown-highlight,
 [data-bs-theme="dark"] .cr-doc-tip,
-.cr-doc-tip[data-bs-theme="dark"] {
+.cr-doc-tip[data-bs-theme="dark"],
+:is(.skin-cyborg, .skin-darkly, .skin-quartz, .skin-slate, .skin-solar, .skin-superhero, .skin-vapor) :is(.markdown-highlight, .cr-doc-tip) {
 	--cr-bg: #1a1e23;
 	--cr-fg: #e3e8ee;
 	--cr-muted: #8b96a3;
@@ -40,7 +42,7 @@
 	--cr-add-bg: rgba(46, 160, 67, 0.18);
 	--cr-del-bg: rgba(248, 81, 73, 0.18);
 	--cr-del: #ff8f87;
-	--cr-tip-link: #0271b0;
+	--cr-tip-link: #0268a3;
 }
 
 .markdown-highlight code.hljs {
@@ -56,6 +58,7 @@
 
 .markdown-highlight .hljs-keyword,
 .markdown-highlight .hljs-selector-tag,
+.markdown-highlight .hljs-template-tag,
 .markdown-highlight .hljs-doctag {
 	color: var(--cr-keyword);
 }
@@ -71,12 +74,14 @@
 
 .markdown-highlight .hljs-string,
 .markdown-highlight .hljs-regexp,
+.markdown-highlight .hljs-code,
 .markdown-highlight .hljs-char.escape_ {
 	color: var(--cr-string);
 }
 
 .markdown-highlight .hljs-number,
 .markdown-highlight .hljs-literal,
+.markdown-highlight .hljs-formula,
 .markdown-highlight .hljs-symbol,
 .markdown-highlight .hljs-bullet {
 	color: var(--cr-number);
@@ -178,8 +183,13 @@
 	text-underline-offset: 0.2em;
 }
 
+/* Harmony dark skins set `.skin-darkly table>:not(caption)>*>*{color:white}` */
+.markdown-highlight .hljs-ln-code {
+	color: inherit;
+}
+
 .markdown-highlight .hljs-ln-numbers {
-	color: var(--cr-gutter);
+	color: var(--cr-muted);
 	border-right-color: var(--cr-gutter);
 }
 
@@ -206,6 +216,10 @@
 	box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.18);
 	font: 13px/1.45 var(--bs-font-sans-serif, system-ui, sans-serif);
 	white-space: normal;
+}
+
+.cr-doc-tip[hidden] {
+	display: none;
 }
 
 .cr-doc-tip a {
