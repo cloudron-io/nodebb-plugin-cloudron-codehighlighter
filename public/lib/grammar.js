@@ -10,7 +10,7 @@ const CMD_START = /(?<=^[ \t]*|[|;&(][ \t]*|\bsudo(?:[ \t]+-[ug][ \t]+[\w.-]+|[ 
 
 export function extendBash(lang) {
 	const env = { scope: 'cloudron-env', match: /\$\{?CLOUDRON_[A-Z0-9_]+\}?/ };
-	const path = { scope: 'cloudron-path', match: /(?<![\w.$-])\/(?:app\/(?:data|code)|home\/yellowtent|run\/cloudron)(?:\/[\w.@-]*)*/ };
+	const path = { scope: 'cloudron-path', match: /(?<![\w.$}-])\/(?:app\/(?:data|code|pkg)|home\/yellowtent|var\/(?:backups|lib\/docker|log\/cloudron-setup\.log)|mnt\/(?:volumes|managedbackups)|media(?=\/\w)|etc\/(?:nginx(?!\/(?:sites-|conf\.d|modules-))|unbound)|apps\.swap)(?![\w.-])(?:\/[\w.@-]*)*/ };
 
 	const rules = [
 		{
@@ -30,8 +30,9 @@ export function extendBash(lang) {
 
 	lang.contains.unshift(...rules);
 	for (const mode of lang.contains) {
-		if ((mode.className === 'string' || mode.scope === 'string') && Array.isArray(mode.contains)) {
-			mode.contains.unshift(env, path);
+		if (mode.className === 'string' || mode.scope === 'string') {
+			// single-quoted strings have no contains, variables do not expand there
+			mode.contains = mode.contains ? [env, path, ...mode.contains] : [path];
 		}
 	}
 	return lang;

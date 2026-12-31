@@ -41,7 +41,7 @@ Scopes render as `hljs-<scope>`. Command words only match at command position (l
 | `cloudron-tool` | `gosu`, `docker`, `systemctl`, `mysql`, ... (`TOOLS` in `grammar.js`, from the most used commands in the docs) |
 | `cloudron-user` | `cloudron:cloudron` after `gosu` |
 | `cloudron-env` | `$CLOUDRON_*`, `${CLOUDRON_*}`, also inside double-quoted strings |
-| `cloudron-path` | `/app/data`, `/app/code`, `/home/yellowtent`, `/run/cloudron` |
+| `cloudron-path` | `/app/data`, `/app/code`, `/app/pkg`, `/media/<volume>` in apps; `/home/yellowtent`, `/var/backups`, `/var/lib/docker`, `/mnt/volumes`, `/mnt/managedbackups`, `/etc/nginx`, `/etc/unbound`, `/apps.swap`, `/var/log/cloudron-setup.log` on the server. Also inside quotes |
 | `cloudron-flag` | `-x`, `--long` options (stops bash from marking `--help` as the `help` builtin) |
 | `cloudron-image` | `cloudron/base:6.0.1@sha256:...` in Dockerfiles |
 
@@ -57,7 +57,7 @@ Decision: tokens are never links. Hover or tap shows a bubble with a short text 
 * Text: edit `hint.<id>` in `languages/en-GB/cloudron-codehighlighter.json`.
 * New hint: add a rule and a `hint.<id>` text with the same id.
 
-Rules are checked in order, the first match wins. A rule matches on `scope` plus optional `text` (exact) or `pattern` (regex). For `cloudron-env` both test the name without `$`, `{}` and `CLOUDRON_`, for other scopes the token text. A rule with neither is the catch-all for its scope and goes last. The token text is passed to the translation as `%1` (used by `hint.sub`).
+Rules are checked in order, the first match wins. A rule matches on `scope` plus optional `text` (exact) or `pattern` (regex). For `cloudron-env` both test the name without `$`, `{}` and `CLOUDRON_`, for other scopes the token text. A rule with neither is the catch-all for its scope and goes last. Every path the grammar marks needs a hint: put specific paths before their parent and add a sample to `paths` in `test/hints.test.js`. The server layout comes from `src/paths.js` and `setup/start.sh` in the box repo. The token text is passed to the translation as `%1` (used by `hint.sub`).
 
 `npm test` checks that ids and texts match, scopes exist in the grammar, paths are well-formed and no rule is shadowed. `npm run check-links` fetches every docs page and checks each anchor. CI (`.github/workflows/check.yml`) runs both on every PR and the link check weekly. When a docs anchor disappears, the weekly run opens (or comments on) a "Broken docs links in hints" issue.
 

@@ -9,7 +9,7 @@ const { chromium } = require('playwright-core');
 	const errs = []; p.on('pageerror', e => errs.push(e.message));
 	await p.goto('file://' + require('path').resolve('preview/preview.html'));
 	const pairs = await p.$$('pre[data-links]');
-	const shots = [[pairs[0], '.hljs-cloudron-cli', 'light-cli'], [pairs[1], '.hljs-cloudron-env', 'dark-env'], [pairs[0], '.hljs-cloudron-path', 'light-path'], [pairs[3], '.hljs-cloudron-image', 'dark-image']];
+	const shots = [[pairs[0], '.hljs-cloudron-cli', 'light-cli'], [pairs[1], '.hljs-cloudron-env', 'dark-env'], [pairs[0], '.hljs-cloudron-path', 'light-path'], [pairs[3], '.hljs-cloudron-image', 'dark-image'], [pairs[0], '.hljs-cloudron-path:text("appsdata")', 'light-server-path'], [pairs[1], '.hljs-cloudron-path:text("box.log")', 'dark-server-path']];
 	for (const [pre, sel, name] of shots) {
 		await (await pre.$(sel)).hover();
 		await p.waitForTimeout(80);

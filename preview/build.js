@@ -80,7 +80,7 @@ ${d.themeCss}
 <code class="hljs-cloudron-cli">cloudron</code><span>Cloudron CLI and <code>cloudron-support</code></span>
 <code class="hljs-cloudron-sub">exec</code><span>CLI subcommand</span>
 <code class="hljs-cloudron-env">$CLOUDRON_MYSQL_HOST</code><span>addon env vars</span>
-<code class="hljs-cloudron-path">/app/data</code><span><code>/app/data</code>, <code>/app/code</code>, <code>/home/yellowtent</code></span>
+<code class="hljs-cloudron-path">/app/data</code><span><code>/app/data</code>, <code>/home/yellowtent</code>, <code>/var/backups</code></span>
 <code class="hljs-cloudron-tool">gosu</code> <span>common server tools, <code class="hljs-cloudron-user">cloudron:cloudron</code> user</span>
 </div>
 </div></header>

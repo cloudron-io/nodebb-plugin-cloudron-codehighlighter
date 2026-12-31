@@ -26,7 +26,7 @@ In ACP > Plugins > Markdown:
 ## What it does
 
 * A highlight.js theme in Cloudron colors for every language. Light skins get the light palette; the dark skins (Cyborg, Darkly, Quartz, Slate, Solar, Superhero, Vapor) and `data-bs-theme="dark"` get the dark one. Cloudron blue only marks Cloudron things. Every token color and the line numbers meet WCAG AA (4.5:1) in both palettes.
-* In bash and Dockerfile blocks, marks the `cloudron` CLI and its subcommands, `cloudron-support`, `$CLOUDRON_*` variables, `/app/data` and `/app/code` paths, `gosu cloudron:cloudron`, common server tools and `cloudron/base` images.
+* In bash and Dockerfile blocks, marks the `cloudron` CLI and its subcommands, `cloudron-support`, `$CLOUDRON_*` variables, app paths such as `/app/data`, server paths such as `/home/yellowtent/appsdata`, `/var/backups` and `/mnt/volumes`, `gosu cloudron:cloudron`, common server tools and `cloudron/base` images.
 * Hovering or tapping a marked token shows a short explanation and a `Docs ↗` link to the matching docs.cloudron.io section. The code itself has no links, so selecting and copying code works as before.
 * Adds `dockerfile` and `nginx` highlighting, and `env`, `dotenv` and `conf` code fences (highlighted as ini).
 

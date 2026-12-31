@@ -19,6 +19,9 @@ gosu cloudron:cloudron php /app/code/occ maintenance:mode --off
 mysql -h "\${CLOUDRON_MYSQL_HOST}" -u "\${CLOUDRON_MYSQL_USERNAME}" \\
       -p"\${CLOUDRON_MYSQL_PASSWORD}" "\${CLOUDRON_MYSQL_DATABASE}"
 
+# on the server
+cd /home/yellowtent/appsdata/
+tail -f /home/yellowtent/platformdata/logs/box.log
 sudo cloudron-support --troubleshoot
 systemctl status box && journalctl -u box --since "1 hour ago" | grep -i error
 docker ps --filter "label=appId=e6bb147e" --format "{{.Names}}"`],
